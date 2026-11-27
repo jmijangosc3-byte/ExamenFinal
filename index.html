@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Herramienta educativa para convertir grados Celsius a Fahrenheit e identificar el estado del agua.">
+  <title>Temperatura del agua | Laboratorio azul</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="page-shell">
+    <section class="intro">
+      <p class="eyebrow"><span class="eyebrow-line"></span> TEMPERATURA Y MATERIA</p>
+      <h1>El agua<br><em>cambia.</em></h1>
+      <p class="intro-copy">Un mismo elemento, tres estados. Escribe una temperatura y descubre qué ocurre con el agua.</p>
+      <div class="temperature-stamp" aria-hidden="true">
+        <span>H₂O</span>
+        <small>EN OBSERVACIÓN</small>
+      </div>
+    </section>
+
+    <section class="workbench" aria-label="Conversor de temperatura">
+      <div class="input-panel">
+        <div class="section-index">01 <span> / CONVIERTE</span></div>
+        <label for="celsius">Temperatura en centígrados</label>
+        <div class="input-wrap">
+          <input id="celsius" type="number" step="any" placeholder="Ej. 25" inputmode="decimal">
+          <span>°C</span>
+        </div>
+        <button id="convert" type="button">Calcular temperatura <span aria-hidden="true">↗</span></button>
+        <p class="hint">Introduce un valor y presiona calcular.</p>
+      </div>
+
+      <div class="result-panel" aria-live="polite">
+        <div class="section-index">02 <span> / RESULTADO</span></div>
+        <p class="result-label">Equivalencia en Fahrenheit</p>
+        <div class="fahrenheit"><span id="fahrenheit">—</span><small>°F</small></div>
+        <div class="result-rule"></div>
+        <p class="result-label">Estado del agua</p>
+        <div class="state-row">
+          <span class="state-dot" id="state-dot"></span>
+          <div>
+            <h2 id="state">Esperando temperatura</h2>
+            <p id="state-description">El resultado aparecerá aquí.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="states-section">
+      <div class="states-heading">
+        <div>
+          <p class="eyebrow">03 / OBSERVA</p>
+          <h2>Tres formas<br>de ser agua.</h2>
+        </div>
+        <p class="states-note">A presión atmosférica normal, el agua se congela cerca de 0 °C y hierve cerca de 100 °C.</p>
+      </div>
+
+      <div class="state-gallery">
+        <article class="state-card solid" id="card-solid">
+          <div class="visual ice-visual" aria-hidden="true">
+            <svg viewBox="0 0 180 130"><path d="M90 15 137 42 137 94 90 119 43 94 43 42Z" fill="#D9F3FF" stroke="#4B9CCB" stroke-width="2"/><path d="M90 15V68L43 42M90 68l47-26M90 68v51M90 68 43 94M90 68l47 26" fill="none" stroke="#8BC9E8" stroke-width="2"/><path d="m90 15 20 12-20 41-20-41Z" fill="#F5FCFF" opacity=".8"/></svg>
+          </div>
+          <div class="card-bottom"><span>01 — SÓLIDO</span><strong>Hielo</strong><small>Menos de 0 °C</small></div>
+        </article>
+        <article class="state-card liquid" id="card-liquid">
+          <div class="visual water-visual" aria-hidden="true">
+            <svg viewBox="0 0 180 130"><path d="M27 67Q47 51 67 67T107 67T147 67V103Q147 111 138 111H42Q33 111 33 103V67Z" fill="#64B8E5"/><path d="M27 67Q47 51 67 67T107 67T147 67" fill="none" stroke="#197EB7" stroke-width="4" stroke-linecap="round"/><path d="M56 82q9-7 18 0t18 0M103 94q8-6 16 0" fill="none" stroke="#DDF5FF" stroke-width="3" stroke-linecap="round"/></svg>
+          </div>
+          <div class="card-bottom"><span>02 — LÍQUIDO</span><strong>Agua</strong><small>Entre 0 y 100 °C</small></div>
+        </article>
+        <article class="state-card gas" id="card-gas">
+          <div class="visual steam-visual" aria-hidden="true">
+            <svg viewBox="0 0 180 130"><path d="M55 96q-17-17 0-34t0-34M90 96q-17-17 0-34t0-34M125 96q-17-17 0-34t0-34" fill="none" stroke="#A7DDF4" stroke-width="9" stroke-linecap="round"/><path d="M43 105h94" stroke="#4B9CCB" stroke-width="3" stroke-linecap="round"/></svg>
+          </div>
+          <div class="card-bottom"><span>03 — GASEOSO</span><strong>Vapor</strong><small>Más de 100 °C</small></div>
+        </article>
+      </div>
+      <p class="footnote">Nota: en 0 °C y 100 °C ocurre un cambio de estado; el resultado se indica como punto de transición.</p>
+    </section>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
